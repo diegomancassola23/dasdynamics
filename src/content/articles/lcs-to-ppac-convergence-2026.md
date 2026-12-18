@@ -11,7 +11,7 @@ pinned: false
 draft: true
 ---
 
-At [Convergence 2026](/articles/convergence-2026-miami/) in Miami I sat in a session on migrating Finance and Operations from Lifecycle Services (LCS) to the Power Platform admin center (PPAC). It was a partner session, and part of it was about the partner's own services. What follows leaves that aside and keeps the concepts that apply to anyone planning the move.
+At [Convergence 2026](/articles/convergence-2026-miami/) in Miami I sat in a session on migrating Finance and Operations from Lifecycle Services (LCS) to the Power Platform admin center (PPAC). The speaker was Mo Baygi, a Dynamics 365 architect at a partner, and part of the session was about his own company's services. What follows leaves that aside and keeps the concepts that apply to anyone planning the move.
 
 Moving to PPAC looks like a portal change, and for daily administration it mostly is. What really changes is the cost model, the refresh routine and the backup policy, and those belong to the business as much as to IT. I checked every platform fact on Microsoft Learn; where a point comes only from the talk, I say so.
 
@@ -111,6 +111,8 @@ The lesson from the session was that available capacity matters more than the nu
 
 The migration is not only an IT project. Each of these needs an owner outside IT:
 
+![Slide "Five decisions the business owns": capacity budget, timing, governance, risk appetite and sourcing, each with its business owner](/images/articles/lcs-to-ppac-convergence-2026/five-decisions.jpg)
+
 1. **Capacity budget** (Finance with IT): buy storage or clean up data first. Without enough capacity, the migration can't start.
 2. **Timing** (Finance and Operations): a window that avoids year-end close, peak season and audits.
 3. **Governance** (IT): who administers environments, and how partners get access through GDAP.
@@ -120,6 +122,8 @@ The migration is not only an IT project. Each of these needs an owner outside IT
 ## A phased approach
 
 A sensible order, consistent with the sequence Learn recommends:
+
+![Slide "Phased approach": readiness assessment, proof of concept, sandbox migration, production and handover, each closed by a go/no-go gate](/images/articles/lcs-to-ppac-convergence-2026/phased-approach.jpg)
 
 1. **Assessment**: capacity (storage and compute), Commerce use and add-ins, pipelines and their owners, backup retention needs. Outcome: a capacity plan and a go/no-go.
 2. **Proof of concept**: one UDE with pipelines that produce unified packages, one less critical sandbox migrated, an environment copy tested, admins trained.
@@ -145,4 +149,4 @@ A sensible order, consistent with the sequence Learn recommends:
 - [Clean-up routines in Finance and Supply Chain Management](https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/sysadmin/cleanuproutines)
 - [Manage Dynamics 365 Commerce deployments in Power Platform admin center (preview)](https://learn.microsoft.com/en-us/dynamics365/commerce/dev-itpro/commerce-power-platform-admin-center)
 
-Session: "Migrating from LCS to PPAC: More Than Just a Platform Change", Convergence 2026, December 10.
+Session: "Migrating from LCS to PPAC: More Than Just a Platform Change", Mo Baygi, Convergence 2026, December 10.
