@@ -41,17 +41,23 @@ One slide put the order of preference in plain words. Its title was "Make your F
 
 Under them were three actions: close entity coverage gaps, expose business actions, add AI descriptions. The slide ended with: start with one solution, identify the scenarios that still depend on forms, and build an entity or API path for each.
 
+![Slide "Make your F&O solutions AI-ready": data entities and custom APIs as preferred paths, forms only where coverage is missing](/images/articles/erp-agents-mcp-business-skills-convergence-2026/ai-ready.jpg)
+
 Learn says the same about data tools: for standard CRUD they perform better and need fewer tool calls than form tools. This matters for X++ solutions where the logic sits behind a form button or dialog. An agent can still reach it through form tools, but that is the slowest path. An entity or an `ICustomAPI` class makes the same logic reachable in one call. (I came across the form-context side of this in an earlier experiment, [extending Copilot chat in F&O](/articles/extending-copilot-chat-d365fo/).)
 
 ## Business Skills
 
 A business skill is a set of instructions that tells the agent how *your organization* completes a task: which steps, which policies, which entities and actions to use. The slide gave the formula: **name + description + business process instruction + resources**.
 
+![Slide "Business skills": a skill is name, description, business process instruction and resources, shared across agents and compatible with role-based access control](/images/articles/erp-agents-mcp-business-skills-convergence-2026/business-skills.jpg)
+
 Jared explained why skills also belong in the ERP and not only in Copilot. A personal Copilot skill is like an Excel file sent around by e-mail: everyone ends up with their own copy. A business skill lives in the environment and is managed centrally. Every agent that connects through the ERP MCP server or Work IQ gets the same version, whether it runs in Copilot Studio, Cowork, VS Code or Claude.
 
 On Learn the feature is [Business skills for Dynamics 365 ERP](https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/mcp/erp-business-skills), and it is **in preview**. It is listed as a new feature in the [10.0.50 platform update](https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/whats-new-platform-updates-10-0-50) and you turn it on in Feature management. In the Q&A, Microsoft said it is in 10.0.50 and is being backported to 10.0.49 and 10.0.48. I have not found the backport on Learn yet.
 
 There are two kinds of skill.
+
+![Slide "Business skill sources": built-in skills authored in the AOT, custom skills authored in the ERP application or by an agent](/images/articles/erp-agents-mcp-business-skills-convergence-2026/skill-sources.jpg)
 
 **Custom skills** are created in the application, under System administration > Setup > Business skills (preview). Learn describes three ways to create one: on that page, from a Task recorder recording, or by asking an agent to turn a finished task into a skill. The demo used the agent route. Jared asked for his top ten customers by credit limit, asked for a pie chart, and then told the agent to save the whole thing as a business skill. Both speakers made the same point: you should almost never write a skill by hand. Work through the task with the agent until the result is right, then ask it to write the skill.
 
@@ -137,9 +143,13 @@ The roadmap goes further. One slide, "Separate permissions for agent access", wa
 - through Cowork, "Alex + Cowork" can view vendor invoices;
 - through a custom agent, "Alex + Custom agent" can maintain vendor invoices.
 
+![Slide "Separate permissions for agent access": the same AP clerk gets a different permission set in the web client, Copilot, Cowork and a custom agent](/images/articles/erp-agents-mcp-business-skills-convergence-2026/agent-permissions.jpg)
+
 Behind it, Microsoft described a new security context: the user plus an application ID. The plan is for it to appear on records too, so createdBy and modifiedBy show which surface made the change.
 
 For auditing, the slide listed MCP events exported to Application Insights and the ERP MCP server onboarded to Agent 365, which Jared called work in progress. **MCP configurations** are also coming. An administrator or partner will be able to change the restricted list of entities, forms and actions, and set limits for specific scenarios. Today that list is fixed in code: security and feature management are excluded, and Learn lists the excluded forms.
+
+![Slide "Auditing": agent user identity on records, MCP events exported to Application Insights, ERP MCP server onboarded to Agent 365](/images/articles/erp-agents-mcp-business-skills-convergence-2026/auditing.jpg)
 
 ## Where it runs
 
