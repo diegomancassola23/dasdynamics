@@ -2,6 +2,7 @@
 import Arrow from './Arrow.astro';
 import Cover from './Cover.astro';
 import { t } from '../i18n';
+import { readWithAiLinks } from '../lib/ai';
 import { articleUrl, formatDay, type Entry } from '../lib/content';
 const { entry } = Astro.props as { entry: Entry };
 const d = entry.data;
@@ -15,7 +16,10 @@ const d = entry.data;
     </p>
     <h3 class="title"><a href={articleUrl(entry)}>{d.title}</a></h3>
     <p class="dek">{d.description}</p>
-    <a href={articleUrl(entry)} class="more" aria-hidden="true" tabindex="-1">{t('articles.readArticle')}<Arrow /></a>
+    <p class="links-row">
+      <a href={articleUrl(entry)} class="more" aria-hidden="true" tabindex="-1">{t('articles.readArticle')}<Arrow /></a>
+      <a href={readWithAiLinks(entry, Astro.site!)[0].href} class="ai-link" rel="noopener" target="_blank" aria-label={t('readAi.cardLabel', { title: d.title })}>{t('readAi.card')}</a>
+    </p>
   </div>
 </article>
 
@@ -84,5 +88,24 @@ const d = entry.data;
     .body {
       padding: 24px;
     }
+  }
+  .links-row {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 20px;
+  }
+  .links-row .more {
+    margin-top: 0;
+  }
+  .ai-link {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+    color: var(--muted);
   }
 </style>

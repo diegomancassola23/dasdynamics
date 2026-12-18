@@ -24,6 +24,8 @@ export function readWithAiLinks(e: Entry, site: URL) {
     { name: 'Claude', href: `https://claude.ai/new?q=${q}` },
     { name: 'ChatGPT', href: `https://chatgpt.com/?q=${q}` },
     { name: 'Perplexity', href: `https://www.perplexity.ai/search?q=${q}` },
+    // Documented by VS Code ("Ask in VS Code"): opens GitHub Copilot Chat with the prompt.
+    { name: 'VS Code', href: `vscode://GitHub.Copilot-Chat/chat?prompt=${q}` },
   ];
 }
 

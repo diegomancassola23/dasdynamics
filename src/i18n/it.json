@@ -222,6 +222,8 @@
   "readAi": {
     "label": "Leggi con l’IA",
     "markdown": "Markdown",
-    "prompt": "Leggi questo articolo di dasdynamics, un blog su Dynamics 365 Finance & Operations: {url} Riassumi i punti chiave, poi aiutami ad applicarli al mio progetto."
+    "prompt": "Leggi questo articolo di dasdynamics, un blog su Dynamics 365 Finance & Operations: {url} Riassumi i punti chiave, poi aiutami ad applicarli al mio progetto.",
+    "card": "Leggi con l’IA",
+    "cardLabel": "Leggi «{title}» con Claude"
   }
 }

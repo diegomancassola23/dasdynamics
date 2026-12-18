@@ -222,6 +222,8 @@
   "readAi": {
     "label": "Read with AI",
     "markdown": "Markdown",
-    "prompt": "Read this article from dasdynamics, a blog on Dynamics 365 Finance & Operations: {url} Summarize the key points, then help me apply them to my project."
+    "prompt": "Read this article from dasdynamics, a blog on Dynamics 365 Finance & Operations: {url} Summarize the key points, then help me apply them to my project.",
+    "card": "Read with AI",
+    "cardLabel": "Read \"{title}\" with Claude"
   }
 }

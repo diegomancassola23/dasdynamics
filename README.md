@@ -55,7 +55,7 @@ Routes:
 - `/archive/` all archive notes by year; `/archive/<verdict>/` per verdict.
 - `/articles/<slug>/` one page per article or note.
 - `/about/`, `/tags/<tag>/`, `/rss.xml`, `/sitemap-index.xml`, `/robots.txt`.
-- For AI assistants (`src/lib/ai.ts`): `/llms.txt` (index), `/llms-full.txt` (every published piece), `/articles/<slug>.md` (each piece as Markdown), and `/mcp.json` / `/mcp-vscode.json`, the MCP client configurations that point [mcpdoc](https://github.com/langchain-ai/mcpdoc) at `llms.txt`. mcpdoc does not pin the MCP SDK and fails on mcp 2.x, so the configs add `--with "mcp<2"`. The "Add dasdynamics to your AI" box (`AddToAi.astro`) is on the home page, reached from the "Add to your AI" button in the header; articles carry only the compact "Read with AI" row (`ReadWithAi.astro`: Claude, ChatGPT, Perplexity, Markdown). Drafts never appear in these files.
+- For AI assistants (`src/lib/ai.ts`): `/llms.txt` (index), `/llms-full.txt` (every published piece), `/articles/<slug>.md` (each piece as Markdown), and `/mcp.json` / `/mcp-vscode.json`, the MCP client configurations that point [mcpdoc](https://github.com/langchain-ai/mcpdoc) at `llms.txt`. mcpdoc does not pin the MCP SDK and fails on mcp 2.x, so the configs add `--with "mcp<2"`. The "Add dasdynamics to your AI" box (`AddToAi.astro`) is on the home page, reached from the "Add to your AI" button in the header; articles carry only the compact "Read with AI" row (`ReadWithAi.astro`: Claude, ChatGPT, Perplexity, VS Code Copilot Chat, Markdown); article cards have a "Read with AI" link that opens Claude. Drafts never appear in these files.
 
 ## Deploy
 

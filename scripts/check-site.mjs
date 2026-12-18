@@ -74,7 +74,7 @@ for (const file of htmlFiles) {
   const own = idsOf(html);
   for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     const url = m[1].replace(/&amp;/g, '&');
-    if (/^(https?:|mailto:|tel:|data:|javascript:)/.test(url) || url.startsWith('//')) continue;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith('//')) continue;
     if (url.startsWith('#')) {
       if (url.length > 1 && !own.has(url.slice(1))) problems.push(`${name}: broken fragment ${url}`);
       continue;
