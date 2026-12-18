@@ -55,6 +55,7 @@ Routes:
 - `/archive/` all archive notes by year; `/archive/<verdict>/` per verdict.
 - `/articles/<slug>/` one page per article or note.
 - `/about/`, `/tags/<tag>/`, `/rss.xml`, `/sitemap-index.xml`, `/robots.txt`.
+- For AI assistants (`src/lib/ai.ts`): `/llms.txt` (index), `/llms-full.txt` (every published piece), `/articles/<slug>.md` (each piece as Markdown), and `/mcp.json` / `/mcp-vscode.json`, the MCP client configurations that point [mcpdoc](https://github.com/langchain-ai/mcpdoc) at `llms.txt`. The "Add dasdynamics to your AI" box (`AddToAi.astro`) is on the home page and under every article. Drafts never appear in these files.
 
 ## Deploy
 

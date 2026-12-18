@@ -195,5 +195,26 @@
     "end": "Fine del viaggio, per ora.",
     "mapLabel": "Costellazione: {track}",
     "once": "Citati una volta:"
+  },
+  "ai": {
+    "title": "Aggiungi dasdynamics alla tua IA",
+    "lead": "Collega il tuo assistente IA a questo blog. Legge l'indice, apre gli articoli che servono e risponde con i link, note dal campo comprese: le cose che Microsoft Learn non dice.",
+    "claudeCode": "Claude Code",
+    "claudeCodeHint": "Eseguilo in un terminale.",
+    "vscode": "VS Code e GitHub Copilot",
+    "vscodeHint": "Salvalo come .vscode/mcp.json nel tuo workspace.",
+    "desktop": "Claude Desktop, Cursor e altri client MCP",
+    "desktopHint": "Uniscilo al file di configurazione MCP del client.",
+    "download": "Scarica mcp.json",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "requires": "Usa mcpdoc, il server MCP open source di LangChain per i file llms.txt, e richiede uv installato.",
+    "plainFiles": "Niente MCP? Dai alla tua IA questi file:",
+    "llmsSummary": "Note sul campo su Microsoft Dynamics 365 Finance & Operations di Diego Mancassola, solution architect: architettura, integrazioni (Azure API Management, Azure Functions), X++ e IA nell’ERP. Scritte da progetti veri: comportamenti, insidie e soluzioni che la documentazione ufficiale non copre, con i link a Microsoft Learn dove la copre.",
+    "llmsArticles": "Articoli",
+    "llmsNotes": "Note d'archivio",
+    "llmsNotesLead": "Note più vecchie dal blog Dynamics AX Notes, rilette per D365FO. Ognuna ha un verdetto: controllalo prima di fidarti della nota.",
+    "llmsOptional": "Opzionale",
+    "llmsFull": "tutti gli articoli e le note in un solo file"
   }
 }

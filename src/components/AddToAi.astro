@@ -1,0 +1,112 @@
+---
+// "Add dasdynamics to your AI": the MCP configuration (via mcpdoc) and the llms.txt files.
+import { t } from '../i18n';
+import { claudeCodeCommand } from '../lib/ai';
+
+const site = Astro.site!;
+const command = claudeCodeCommand(site);
+---
+<section aria-labelledby="ai-h" class="add-ai">
+  <h2 id="ai-h" class="ai-title">{t('ai.title')}</h2>
+  <p class="ai-lead">{t('ai.lead')}</p>
+
+  <div class="ai-grid">
+    <div class="ai-item">
+      <h3>{t('ai.claudeCode')}</h3>
+      <p class="hint">{t('ai.claudeCodeHint')}</p>
+      <div class="cmd">
+        <code data-copy-source>{command}</code>
+        <button type="button" class="btn btn-line btn-sm copy" data-copy data-copied={t('ai.copied')} hidden>{t('ai.copy')}</button>
+      </div>
+    </div>
+    <div class="ai-item">
+      <h3>{t('ai.vscode')}</h3>
+      <p class="hint">{t('ai.vscodeHint')}</p>
+      <a href="/mcp-vscode.json" download="mcp.json" class="btn btn-solid btn-sm">{t('ai.download')}</a>
+    </div>
+    <div class="ai-item">
+      <h3>{t('ai.desktop')}</h3>
+      <p class="hint">{t('ai.desktopHint')}</p>
+      <a href="/mcp.json" download="mcp.json" class="btn btn-line btn-sm">{t('ai.download')}</a>
+    </div>
+  </div>
+
+  <p class="ai-foot">
+    {t('ai.requires')}
+    {t('ai.plainFiles')} <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a>
+  </p>
+</section>
+
+<script is:inline>
+  // Progressive enhancement: the copy button appears only when the clipboard is available.
+  (function () {
+    if (!navigator.clipboard) return;
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      var code = btn.parentNode.querySelector('[data-copy-source]');
+      var label = btn.textContent;
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        navigator.clipboard.writeText(code.textContent).then(function () {
+          btn.textContent = btn.getAttribute('data-copied');
+          setTimeout(function () { btn.textContent = label; }, 2000);
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .add-ai {
+    margin-top: 64px;
+    padding: 32px;
+    border: 1.5px solid var(--line-2);
+    background: var(--surface);
+  }
+  .ai-title {
+    margin: 0 0 8px;
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    color: var(--ink);
+  }
+  .ai-lead {
+    margin: 0 0 24px;
+    color: var(--text-2);
+    max-width: 68ch;
+  }
+  .ai-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .ai-item h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  .hint {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .cmd {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .cmd code {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 13px;
+    background: var(--code-inline);
+    color: var(--text-body);
+    word-break: break-all;
+    user-select: all;
+  }
+  .ai-foot {
+    margin: 24px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+</style>

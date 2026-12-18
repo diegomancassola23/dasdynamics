@@ -29,6 +29,8 @@ interface Props {
   noindex?: boolean;
   publishedTime?: Date;
   modifiedTime?: Date;
+  /** Site path of the Markdown version of the page, for AI assistants. */
+  markdownAlt?: string;
 }
 
 const {
@@ -44,6 +46,7 @@ const {
   noindex = false,
   publishedTime,
   modifiedTime,
+  markdownAlt,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL(ogImage, Astro.site).href;
@@ -64,6 +67,7 @@ const image = new URL(ogImage, Astro.site).href;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={t('rss.title')} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {markdownAlt && <link rel="alternate" type="text/markdown" href={markdownAlt} />}
 
     <meta property="og:site_name" content={t('site.name')} />
     <meta property="og:type" content={ogType} />

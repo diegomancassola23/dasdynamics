@@ -3,6 +3,8 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import VerdictPill from '../../components/VerdictPill.astro';
 import Cover from '../../components/Cover.astro';
+import AddToAi from '../../components/AddToAi.astro';
+import { markdownUrl } from '../../lib/ai';
 import { t } from '../../i18n';
 import {
   getAll,
@@ -98,6 +100,7 @@ const jsonLd = [
   jsonLd={jsonLd}
   publishedTime={d.date}
   modifiedTime={d.updated}
+  markdownAlt={markdownUrl(entry)}
   noindex={d.draft}
 >
   <article class="wrap-article">
@@ -158,6 +161,8 @@ const jsonLd = [
         {d.tags.map((tag) => <a class="tag" href={tagUrl(tag)}>#{tag}</a>)}
       </div>
     )}
+
+    {!isNote && <AddToAi />}
 
     {(d.originalUrl || d.mergedFrom.length > 0) && (
       <aside aria-label={t('article.sources')} class="sources">

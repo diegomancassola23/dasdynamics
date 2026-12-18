@@ -5,6 +5,7 @@ import FeatureCard from '../components/FeatureCard.astro';
 import Credential from '../components/Credential.astro';
 import Arrow from '../components/Arrow.astro';
 import Monogram from '../components/Monogram.astro';
+import AddToAi from '../components/AddToAi.astro';
 import { t } from '../i18n';
 import {
   getAll,
@@ -157,6 +158,8 @@ const jsonLd = [
       </div>
     </section>
   )}
+
+  <div class="wrap"><AddToAi /></div>
 
   <section id="about" aria-labelledby="about-h" class="wrap about">
     <img src={AUTHOR.portrait} alt={t('about.portraitAlt')} width="160" height="152" class="portrait" decoding="async" />
