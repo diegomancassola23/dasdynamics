@@ -172,14 +172,21 @@ On the user side, [Copilot in Dynamics 365 ERP apps](https://learn.microsoft.com
 
 The MCP server itself has a cost on clients other than Copilot Studio: 0.1 Copilot Credits per tool call, with Finance Premium and Supply Chain Management Premium licenses exempt ([MCP page](https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp)). Every tool call counts, which is one more reason for an entity read over a long walk through a form.
 
-## What I am doing next
+## What changes in how we build
 
-<!-- DIEGO: your plan, in your words. Options from the brief, keep or drop:
-- an agent-readiness pass over your extensions: list the scenarios reachable only through forms and give each an entity or ICustomAPI path;
-- AI descriptions on custom entities and on the standard entities you extend;
-- one built-in skill in the model next to the objects it describes, with a module prefix and a precise description, tested on a 10.0.50 sandbox with the Business skills feature on;
-- a governance question for each customer: who writes custom skills, and who may share them with which roles.
-Close with your own one-line conclusion. -->
+I came home with two rules for our development cycle.
+
+**Skills are part of the development cycle.** A built-in skill is an AOT element: it builds into the model and ships in the same package as the code it describes. So we treat it like code. When we design a feature, we also design the skill that tells an agent how the process runs, and it goes through the same review, the same branch and the same release. A feature without its skill is a feature that an agent will use badly, or not at all.
+
+**Every function must be reachable through an API.** If a piece of logic sits only behind a form button, an agent can reach it only the slow way, through form tools. From now on, every function we build gets a data entity or an `ICustomAPI` path, with an AI description that tells the agent when to use it.
+
+This is not only about agents. The same path is what automated tests need. A test that drives F&O through the MCP server calls the same entities and actions an agent would, so it checks the business logic and the agent-readiness of a feature at the same time.
+
+In practice, for our extensions:
+
+- a pass to find the scenarios reachable only through forms, and an entity or API path for each;
+- AI descriptions on our entities and on the standard entities we extend;
+- skills written next to the objects they describe, with a module prefix and a precise description, tested on a 10.0.50 sandbox.
 
 ## References
 
