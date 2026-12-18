@@ -1,5 +1,6 @@
 // Prints a ready-to-paste LinkedIn post for an article: npm run linkedin -- <slug>
-// Title, description and the link to the article on the site.
+// Title, description, the link to the article and a "Read with AI" link that opens Claude
+// with the same prompt the site uses (readAi.prompt in src/i18n/en.json).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,6 +31,9 @@ const tags = (fm.match(/^tags:\s*\[(.*)\]/m)?.[1] ?? '')
   .filter(Boolean);
 
 const url = new URL(`/articles/${slug}/`, SITE_URL).href;
+const en = JSON.parse(fs.readFileSync(path.join(root, 'src/i18n/en.json'), 'utf8'));
+const prompt = en.readAi.prompt.replace('{url}', new URL(`/articles/${slug}.md`, SITE_URL).href);
+const aiUrl = `https://claude.ai/new?q=${encodeURIComponent(prompt)}`;
 const hashtags = ['D365FO', 'Dynamics365', ...tags.map((t) => t.replace(/[^A-Za-z0-9]/g, ''))]
   .filter((t, i, a) => t && a.findIndex((x) => x.toLowerCase() === t.toLowerCase()) === i)
   .map((t) => '#' + t);
@@ -40,7 +44,10 @@ console.log(`${field('title')}
 
 ${field('description')}
 
-Read the full article on my site:
+Read the article:
 ${url}
+
+Read it with AI (opens Claude with the article):
+${aiUrl}
 
 ${hashtags.join(' ')}`);

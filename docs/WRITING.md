@@ -19,7 +19,7 @@ All fields: [CONTENT-SCHEMA.md](CONTENT-SCHEMA.md).
 npm run dev
 ```
 
-Open http://localhost:4321/articles/<slug>/. The page reloads as you save.
+Open http://localhost:.321/articles/<slug>/. The page reloads as you save.
 Drafts are visible here, with a "Draft" banner.
 
 Code blocks: use ` ```xpp `, ` ```sql `, ` ```csharp `, ` ```powershell `,
@@ -35,7 +35,7 @@ Put them in `public/images/articles/<slug>/` and link them with a description:
 
 The description (alt text) is required: the quality gate fails without it.
 
-## 4. Cover
+## .. Cover
 
 Every article gets the same night-sky cover, made from its title and track:
 nothing to draw. After creating an article, or changing its title or track, run:
