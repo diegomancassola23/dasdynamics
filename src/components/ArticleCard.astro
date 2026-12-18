@@ -20,7 +20,7 @@ const H = (headingLevel === 2 ? "h2" : "h3") as "h3";
     <p class="dek">{d.description}</p>
     <p class="links-row">
       <a href={articleUrl(entry)} class="more" aria-hidden="true" tabindex="-1">{t('articles.readArticle')}<Arrow size={13} /></a>
-      <a href={readWithAiLinks(entry, Astro.site!)[0].href} class="ai-link" rel="noopener" target="_blank" aria-label={t('readAi.cardLabel', { title: d.title })}>{t('readAi.card')}</a>
+      <a href={readWithAiLinks(entry, Astro.site!)[0].href} class="ai-link" rel="noopener" target="_blank" aria-label={t('readAi.cardLabel', { title: d.title })}>{t('readAi.card')}<Arrow size={13} /></a>
     </p>
   </div>
 </article>
@@ -100,7 +100,8 @@ const H = (headingLevel === 2 ? "h2" : "h3") as "h3";
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 14px;
-    color: var(--muted);
+    gap: 6px;
+    font-weight: 600;
+    font-size: 15px;
   }
 </style>

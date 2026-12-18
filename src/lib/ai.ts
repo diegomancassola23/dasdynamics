@@ -29,6 +29,15 @@ export function readWithAiLinks(e: Entry, site: URL) {
   ];
 }
 
+/** "Ask the blog": open an assistant told to use llms.txt as its source, no setup needed. */
+export function askBlogLinks(site: URL) {
+  const q = encodeURIComponent(t('ai.askPrompt', { url: new URL('/llms.txt', site).href }));
+  return [
+    { name: 'Claude', href: `https://claude.ai/new?q=${q}` },
+    { name: 'ChatGPT', href: `https://chatgpt.com/?q=${q}` },
+  ];
+}
+
 /** Format used by Claude Desktop, Cursor and Claude Code's .mcp.json. */
 export const mcpServersConfig = (site: URL) => ({
   mcpServers: { dasdynamics: { command: 'uvx', args: mcpArgs(site) } },

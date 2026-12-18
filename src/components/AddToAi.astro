@@ -1,15 +1,25 @@
 ---
 // "Add dasdynamics to your AI": the MCP configuration (via mcpdoc) and the llms.txt files.
 import { t } from '../i18n';
-import { claudeCodeCommand } from '../lib/ai';
+import { askBlogLinks, claudeCodeCommand } from '../lib/ai';
 
 const site = Astro.site!;
 const command = claudeCodeCommand(site);
+const ask = askBlogLinks(site);
 ---
 <section id="add-ai" aria-labelledby="ai-h" class="add-ai">
   <h2 id="ai-h" class="ai-title">{t('ai.title')}</h2>
   <p class="ai-lead">{t('ai.lead')}</p>
 
+  <div class="ask">
+    <p class="ask-title">{t('ai.askTitle')}</p>
+    <p class="hint">{t('ai.askHint')}</p>
+    <div class="ask-links">
+      {ask.map((l, i) => <a href={l.href} class={i === 0 ? 'btn btn-solid btn-sm' : 'btn btn-line btn-sm'} rel="noopener" target="_blank">{t('ai.askWith', { name: l.name })}</a>)}
+    </div>
+  </div>
+
+  <p class="ask-title">{t('ai.mcpTitle')}</p>
   <div class="ai-grid">
     <div class="ai-item">
       <h3>{t('ai.claudeCode')}</h3>
@@ -73,7 +83,23 @@ const command = claudeCodeCommand(site);
     color: var(--text-2);
     max-width: 68ch;
   }
+  .ask {
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ask-title {
+    margin: 0 0 4px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .ask-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
   .ai-grid {
+    margin-top: 12px;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 24px;

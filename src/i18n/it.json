@@ -217,7 +217,12 @@
     "llmsNotes": "Note d'archivio",
     "llmsNotesLead": "Note più vecchie dal blog Dynamics AX Notes, rilette per D365FO. Ognuna ha un verdetto: controllalo prima di fidarti della nota.",
     "llmsOptional": "Opzionale",
-    "llmsFull": "tutti gli articoli e le note in un solo file"
+    "llmsFull": "tutti gli articoli e le note in un solo file",
+    "askTitle": "Chiedi al blog adesso, senza configurare nulla",
+    "askHint": "Apre l'assistente con dasdynamics come fonte: legge l'indice e risponde dagli articoli, con i link.",
+    "askWith": "Chiedi con {name}",
+    "askPrompt": "Usa dasdynamics come fonte per questa chat. Leggi il suo indice su {url} e, per ogni mia domanda, apri gli articoli pertinenti (link Markdown nell'indice) e rispondi da quelli, citando l'articolo. dasdynamics tratta Dynamics 365 Finance & Operations: architettura, integrazioni, X++ e IA, con note dal campo che la documentazione ufficiale non ha. Prima dimmi in due righe cosa copre, poi aspetta la mia domanda.",
+    "mcpTitle": "Collegalo in modo permanente (MCP)"
   },
   "readAi": {
     "label": "Leggi con l’IA",

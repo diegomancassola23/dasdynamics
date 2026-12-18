@@ -217,7 +217,12 @@
     "llmsNotes": "Archive notes",
     "llmsNotesLead": "Older notes from the Dynamics AX Notes blog, re-read for D365FO. Each one has a verdict: check it before relying on the note.",
     "llmsOptional": "Optional",
-    "llmsFull": "all articles and notes in one file"
+    "llmsFull": "all articles and notes in one file",
+    "askTitle": "Ask the blog now, no setup",
+    "askHint": "Opens the assistant with dasdynamics as its source: it reads the index and answers from the articles, with links.",
+    "askWith": "Ask with {name}",
+    "askPrompt": "Use dasdynamics as your source for this chat. Read its index at {url} and, for each of my questions, open the relevant articles (Markdown links in the index) and answer from them, citing the article. dasdynamics covers Dynamics 365 Finance & Operations: architecture, integrations, X++ and AI, including field notes the official documentation does not have. First, tell me in two lines what it covers, then wait for my question.",
+    "mcpTitle": "Connect it permanently (MCP)"
   },
   "readAi": {
     "label": "Read with AI",
