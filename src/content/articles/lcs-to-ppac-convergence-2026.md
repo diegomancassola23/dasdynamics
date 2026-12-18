@@ -15,9 +15,9 @@ draft: true
 
 At [Convergence 2026](/articles/convergence-2026-miami/) in Miami I sat in a session on migrating Finance and Operations from Lifecycle Services (LCS) to the Power Platform admin center (PPAC). The speaker was Mo Baygi, a Dynamics 365 architect at a partner, and part of the session was about his own company's services. What follows leaves that aside and keeps the concepts that apply to anyone planning the move.
 
-Moving to PPAC looks like a portal change, and for daily administration it mostly is. What really changes is the cost model, the refresh routine and the backup policy, and those belong to the business as much as to IT. I checked every platform fact on Microsoft Learn; where a point comes only from the talk, I say so.
+Little of this is new. Anyone who has followed PPAC for a while has heard most of these points several times: capacity instead of slots, copies that carry code, short backups. What felt different in Miami is that they no longer sound like a roadmap slide. The closer we get to the day of reckoning, the more real they look, so I wrote them down again in one place, as a checklist more than as news.
 
-<!-- DIEGO: your take after the session: why this topic matters to you and to the partners and customers you work with (no customer names). -->
+Moving to PPAC looks like a portal change, and for daily administration it mostly is. What really changes is the cost model, the refresh routine and the backup policy, and those belong to the business as much as to IT. I checked every platform fact on Microsoft Learn; where a point comes only from the talk, I say so.
 
 ## Where things stand
 
@@ -56,7 +56,7 @@ One case to watch: few users and heavy integrations. PPR comes mostly from user 
 
 ## Dataverse capacity: the elephant in the room
 
-This was the core of the session, and it is the point I would check first.
+This was the core of the session. We have all heard it before, and it is still the point I would check first.
 
 In LCS you bought environment slots. In PPAC there are no slots: each new environment needs at least 1 GB available of both Operations and Dataverse database capacity, and capacity comes from licenses plus a default entitlement, pooled at tenant level ([unified admin overview](https://learn.microsoft.com/en-us/power-platform/admin/unified-experience/finance-operations-apps-overview), [F&O storage capacity](https://learn.microsoft.com/en-us/power-platform/admin/finance-operations-storage-capacity)). A migrated environment's LCS slot isn't returned: the environment consumes capacity like any other.
 
@@ -134,7 +134,9 @@ A sensible order, consistent with the sequence Learn recommends:
 
 ## What I think
 
-<!-- DIEGO: your closing reflection: what you take home, what you would do first, what you are still unsure about. -->
+The journey that started years ago is coming to its end. I still see some road ahead before Microsoft can turn off the taps on LCS, and the thorniest stretch of it is capacity in GB. That remains the crux of the whole migration: everything else in this article is a procedure to rewrite or a habit to change, while capacity is a bill.
+
+I keep hoping the model changes, so that the smaller customers don't risk being cut out. But that is another story.
 
 ## References
 
