@@ -93,11 +93,11 @@ Learn adds a detail that the demo didn't show. For a built-in skill, the name an
 
 ## A concrete example: 19 notebooks
 
-The clearest example of a business skill came the next day, in "Copilot and Cowork in Dynamics 365 ERP". Marcel Aurnhammer from TecAlliance showed purchase requisitions created by Copilot in ERP from a vendor quotation. The draft requisition was ready in seconds.
+The clearest example of a business skill came the next day, in "Copilot and Cowork in Dynamics 365 ERP". Marcel Aurnhammer, speaking for a customer, showed purchase requisitions created by Copilot in ERP from a vendor quotation. The draft requisition was ready in seconds.
 
 Then he ordered 19 notebooks. Without a skill, the agent created one line with quantity 19. With their business skill ("if the item is serialized, create one line per unit, quantity 1") it created 19 lines with quantity 1, so the serial number and asset data had a line to go on.
 
-TecAlliance's own numbers: after they lowered the PR/PO threshold from €5,000 to €500, 90% more purchases go through PR/PO and 34% more of their total spend is under control. Their closing line was: Copilot gives speed, business skills steer consistency, people stay accountable.
+The customer's own numbers: after they lowered the PR/PO threshold from €5,000 to €500, 90% more purchases go through PR/PO and 34% more of their total spend is under control. Their closing line was: Copilot gives speed, business skills steer consistency, people stay accountable.
 
 ## AI descriptions
 
@@ -184,7 +184,7 @@ Close with your own one-line conclusion. -->
 Sessions at Convergence 2026, Miami:
 
 - "What's new in ERP agent extensibility" (deck: "Dynamics 365 ERP agent extensibility: Managing agent context"), Jared Hall and Vanya Lebedev, Microsoft, 9 December 2026.
-- "Copilot and Cowork in Dynamics 365 ERP" (deck: "Get more done in Dynamics 365 ERP with Copilot and Cowork"), Shelly Bakke and Tina van Heerden, Microsoft, with Marcel Aurnhammer, TecAlliance, 10 December 2026.
+- "Copilot and Cowork in Dynamics 365 ERP" (deck: "Get more done in Dynamics 365 ERP with Copilot and Cowork"), Shelly Bakke and Tina van Heerden, Microsoft, with Marcel Aurnhammer, 10 December 2026.
 - "Manage cost and security for your AI deployments", Microsoft, 10 December 2026.
 
 Microsoft Learn:
