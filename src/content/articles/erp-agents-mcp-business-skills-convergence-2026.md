@@ -6,6 +6,8 @@ kind: article
 track: ai
 versions: ["D365FO"]
 tags: ["d365fo", "copilot", "mcp", "agents", "business-skills"]
+series: "convergence-2026"
+seriesPart: 2
 mergedFrom: []
 pinned: false
 draft: true

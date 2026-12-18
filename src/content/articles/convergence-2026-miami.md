@@ -6,6 +6,8 @@ kind: article
 track: platform
 versions: ["D365FO"]
 tags: ["events", "convergence", "d365fo"]
+series: "convergence-2026"
+seriesPart: 1
 pinned: false
 draft: false
 ---

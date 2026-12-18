@@ -6,6 +6,8 @@ kind: article
 track: platform
 versions: ["D365FO"]
 tags: ["d365fo", "ppac", "lcs", "dataverse", "alm"]
+series: "convergence-2026"
+seriesPart: 3
 mergedFrom: []
 pinned: false
 draft: true
