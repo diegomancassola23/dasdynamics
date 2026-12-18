@@ -1,0 +1,34 @@
+---
+// "Read with AI": one compact row that opens an assistant on the Markdown version of the article.
+import { t } from '../i18n';
+import { markdownUrl, readWithAiLinks } from '../lib/ai';
+import type { Entry } from '../lib/content';
+
+interface Props {
+  entry: Entry;
+}
+const { entry } = Astro.props;
+const links = readWithAiLinks(entry, Astro.site!);
+---
+<p class="read-ai mono">
+  <span class="label">{t('readAi.label')}</span>
+  {links.map((l) => <a href={l.href} rel="noopener" target="_blank">{l.name}</a>)}
+  <a href={markdownUrl(entry)}>{t('readAi.markdown')}</a>
+</p>
+
+<style>
+  .read-ai {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    margin: 0 0 24px;
+    font-size: 13px;
+  }
+  .label {
+    color: var(--muted);
+  }
+  .read-ai a {
+    padding: 4px 0;
+  }
+</style>

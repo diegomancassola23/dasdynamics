@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import VerdictPill from '../../components/VerdictPill.astro';
 import Cover from '../../components/Cover.astro';
-import AddToAi from '../../components/AddToAi.astro';
+import ReadWithAi from '../../components/ReadWithAi.astro';
 import { markdownUrl } from '../../lib/ai';
 import { t } from '../../i18n';
 import {
@@ -135,6 +135,8 @@ const jsonLd = [
       {!isNote && <div><dt>&nbsp;</dt><dd class="mono">{t('article.readingTime', { min: readingMinutes(entry.body) })}</dd></div>}
     </dl>
 
+    {!isNote && <ReadWithAi entry={entry} />}
+
     {cover && <div class="cover"><Cover entry={entry} /></div>}
 
     {series.length > 1 && (
@@ -161,8 +163,6 @@ const jsonLd = [
         {d.tags.map((tag) => <a class="tag" href={tagUrl(tag)}>#{tag}</a>)}
       </div>
     )}
-
-    {!isNote && <AddToAi />}
 
     {(d.originalUrl || d.mergedFrom.length > 0) && (
       <aside aria-label={t('article.sources')} class="sources">

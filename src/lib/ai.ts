@@ -6,12 +6,26 @@ import { AUTHOR } from './site';
 
 export const markdownUrl = (e: Entry) => `/articles/${e.id}.md`;
 
-/** mcpdoc (LangChain, open source) serves our llms.txt to any MCP client. */
+/**
+ * mcpdoc (LangChain, open source) serves our llms.txt to any MCP client.
+ * mcpdoc does not pin the MCP SDK and breaks on mcp 2.x (FastMCP was renamed), so we pin mcp<2.
+ */
 export function mcpArgs(site: URL): string[] {
-  return ['--from', 'mcpdoc', 'mcpdoc', '--urls', `dasdynamics:${new URL('/llms.txt', site).href}`, '--transport', 'stdio'];
+  return ['--from', 'mcpdoc', '--with', 'mcp<2', 'mcpdoc', '--urls', `dasdynamics:${new URL('/llms.txt', site).href}`, '--transport', 'stdio'];
 }
 
-export const claudeCodeCommand = (site: URL) => `claude mcp add dasdynamics -- uvx ${mcpArgs(site).join(' ')}`;
+const shellArg = (a: string) => (/[<>\s]/.test(a) ? `"${a}"` : a);
+export const claudeCodeCommand = (site: URL) => `claude mcp add dasdynamics -- uvx ${mcpArgs(site).map(shellArg).join(' ')}`;
+
+/** "Read with AI": open the assistant with a prompt that points at the Markdown version. */
+export function readWithAiLinks(e: Entry, site: URL) {
+  const q = encodeURIComponent(t('readAi.prompt', { url: new URL(markdownUrl(e), site).href }));
+  return [
+    { name: 'Claude', href: `https://claude.ai/new?q=${q}` },
+    { name: 'ChatGPT', href: `https://chatgpt.com/?q=${q}` },
+    { name: 'Perplexity', href: `https://www.perplexity.ai/search?q=${q}` },
+  ];
+}
 
 /** Format used by Claude Desktop, Cursor and Claude Code's .mcp.json. */
 export const mcpServersConfig = (site: URL) => ({

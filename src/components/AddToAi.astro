@@ -6,7 +6,7 @@ import { claudeCodeCommand } from '../lib/ai';
 const site = Astro.site!;
 const command = claudeCodeCommand(site);
 ---
-<section aria-labelledby="ai-h" class="add-ai">
+<section id="add-ai" aria-labelledby="ai-h" class="add-ai">
   <h2 id="ai-h" class="ai-title">{t('ai.title')}</h2>
   <p class="ai-lead">{t('ai.lead')}</p>
 

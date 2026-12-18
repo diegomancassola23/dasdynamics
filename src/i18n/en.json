@@ -19,7 +19,9 @@
     "topics": "Topics",
     "about": "About",
     "subscribe": "Subscribe",
-    "subscribeLabel": "Subscribe via RSS"
+    "subscribeLabel": "Subscribe via RSS",
+    "addAi": "Add to your AI",
+    "addAiLabel": "Add dasdynamics to your AI assistant (MCP)"
   },
   "home": {
     "eyebrow": "Dynamics dreams · D365 Finance & Operations · AI",
@@ -216,5 +218,10 @@
     "llmsNotesLead": "Older notes from the Dynamics AX Notes blog, re-read for D365FO. Each one has a verdict: check it before relying on the note.",
     "llmsOptional": "Optional",
     "llmsFull": "all articles and notes in one file"
+  },
+  "readAi": {
+    "label": "Read with AI",
+    "markdown": "Markdown",
+    "prompt": "Read this article from dasdynamics, a blog on Dynamics 365 Finance & Operations: {url} Summarize the key points, then help me apply them to my project."
   }
 }

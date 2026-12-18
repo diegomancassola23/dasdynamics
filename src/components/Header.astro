@@ -21,7 +21,10 @@ const links = [
         <li><a href={l.href} aria-current={l.key === current ? 'page' : undefined}>{l.label}</a></li>
       ))}
     </ul>
-    <a href="/rss.xml" class="btn btn-accent" aria-label={t('nav.subscribeLabel')}>{t('nav.subscribe')}<Arrow /></a>
+    <div class="nav-actions">
+      <a href="/#add-ai" class="btn btn-ai" aria-label={t('nav.addAiLabel')}>{t('nav.addAi')}</a>
+      <a href="/rss.xml" class="btn btn-accent" aria-label={t('nav.subscribeLabel')}>{t('nav.subscribe')}<Arrow /></a>
+    </div>
   </nav>
 </header>
 
@@ -57,6 +60,22 @@ const links = [
   .links a[aria-current='page'] {
     border-bottom-color: var(--gold);
   }
+  .nav-actions {
+    display: flex;
+    gap: 12px;
+  }
+  .btn-ai {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 14px;
+    background: transparent;
+    border-color: var(--gold);
+    color: var(--band-ink);
+  }
+  .btn-ai:hover {
+    color: var(--band-btn-fg);
+    background: var(--gold);
+  }
   @media (max-width: 560px) {
     .nav {
       gap: 4px 16px;
@@ -66,7 +85,7 @@ const links = [
       flex-basis: 100%;
       gap: 0 20px;
     }
-    .nav > :global(.btn) {
+    .nav-actions {
       margin-left: auto;
     }
   }
