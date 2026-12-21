@@ -19,7 +19,7 @@ The Dynamics 365 ERP MCP server has been around for about a year. This time the 
 
 For those of us who write X++, that becomes two concrete jobs. Make our solutions reachable by an agent through the right objects. And write down how the business works in a form an agent can read.
 
-<!-- DIEGO: your take after the lead. Why this session mattered to you, what you went to Miami looking for, your first reaction to "context" as the theme. -->
+I went to Miami to ride the wave. This is a time when you need to see up close how the market is moving. It is a period of deep change, and the job is to find a balance between a world that shifts under your feet and the stability of organizations that are not ready for that change yet.
 
 ## How the agent reaches F&O
 
@@ -91,7 +91,7 @@ Learn adds a detail that the demo didn't show. For a built-in skill, the name an
 
 **Built-in skill extensions** were marked as *coming soon*. In the demo, Vanya right-clicked a skill and chose "Create extension", as you would for a table or a class. Only `SKILL.md` and markdown or text resources can be extended, and a file with the same name is concatenated with the base. Scripts and HTML are locked. An extension can also insert instructions after a specific step of the base skill. Partners and ISVs could then adapt Microsoft's skills to a customer's process without forking them.
 
-<!-- DIEGO: your take on Business Skills. What they change for partners and ISVs, how they compare with what you have done so far with agent instructions, first doubts or expectations. -->
+For me this changes a lot. With Business Skills the agents start to speak your language. Your business was always the missing piece to make the agentic part work: agents have to speak your language, not a generic one that can change every time. That, together with customizing skills locally, is what will make my agents work the way I would.
 
 ## A concrete example: 19 notebooks
 

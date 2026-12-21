@@ -87,8 +87,6 @@ The lesson from the session was that available capacity matters more than the nu
 6. **Transaction-less copy** for refreshes: configuration and master data come over, transaction tables are truncated in the target ([transaction-less copy](https://learn.microsoft.com/en-us/power-platform/admin/unified-experience/tutorial-perform-transactionless-copy)).
 7. **Monitor capacity** and act on the warnings, not when an operation is already blocked.
 
-<!-- DIEGO: your take on capacity: what you see in the tenants you know, and what you would tell a customer to check first. -->
-
 ## Gotchas
 
 **Copies carry code.** In LCS, a database refresh moved data and left code alone. In PPAC, a copy brings data and code together, and Learn says so explicitly ([migration guide](https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/lifecycle-services/migrate-lifecycle-services-environments-power-platform-admin-center)). It is the whole platform, Dataverse solutions included: anything you were testing in the target environment gets overwritten. Every refresh procedure written for LCS needs rewriting.
