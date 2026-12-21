@@ -1,6 +1,6 @@
 ---
 title: "Copilot Chat and Cowork in D365 ERP: what it is, what it costs, how to start"
-description: "From Convergence 2026: Copilot Chat inside D365FO, Copilot Cowork working across ERP and Microsoft 365, the licences and Copilot Credits behind it, and the setup Microsoft Learn asks for."
+description: "Copilot Chat inside D365FO and Copilot Cowork across ERP and Microsoft 365: when to use which, licences and Copilot Credits, and the setup Learn asks for."
 date: 2026-12-21
 kind: article
 track: ai
