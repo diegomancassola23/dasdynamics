@@ -1,7 +1,7 @@
 ---
 title: "LCS to PPAC: what I took home from Convergence 2026"
 description: "Moving D365FO from LCS to the Power Platform admin center: Dataverse capacity, copies that carry code, backups and the decisions to take before migrating."
-date: 2026-12-18
+date: 2026-12-21
 kind: article
 track: platform
 versions: ["D365FO"]
@@ -10,7 +10,7 @@ series: "convergence-2026"
 seriesPart: 3
 mergedFrom: []
 pinned: false
-draft: true
+draft: false
 ---
 
 At [Convergence 2026](/articles/convergence-2026-miami/) in Miami I sat in a session on migrating Finance and Operations from Lifecycle Services (LCS) to the Power Platform admin center (PPAC). The speaker was Mo Baygi, a Dynamics 365 architect at a partner, and part of the session was about his own company's services. What follows leaves that aside and keeps the concepts that apply to anyone planning the move.

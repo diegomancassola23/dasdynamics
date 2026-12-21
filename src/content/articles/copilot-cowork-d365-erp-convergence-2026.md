@@ -10,7 +10,7 @@ series: "convergence-2026"
 seriesPart: 4
 mergedFrom: []
 pinned: false
-draft: true
+draft: false
 ---
 
 The last session I want to write about from [Convergence 2026](/articles/convergence-2026-miami/) was "Get more done in Dynamics 365 ERP with Copilot and Cowork", with Shelly Bakke and Tina van Heerden from Microsoft and a customer showing its own use. I saw only part of it, so this article is built from the [public slide deck](https://convergence365.com/wp-content/uploads/2026/12/conv26deck-get-more-done-in-dynamics-365-erp-with-copilot-and-cowork-1.pdf) and checked against Microsoft Learn where Learn covers it.

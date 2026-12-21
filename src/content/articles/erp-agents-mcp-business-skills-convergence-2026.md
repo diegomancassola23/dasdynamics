@@ -1,7 +1,7 @@
 ---
 title: "ERP agents after Convergence 2026: MCP, Business Skills and context"
 description: "What Convergence 2026 showed about agents in D365FO: the ERP MCP server, Business Skills in the AOT, AI descriptions and agent-specific security."
-date: 2026-12-18
+date: 2026-12-21
 kind: article
 track: ai
 versions: ["D365FO"]
@@ -10,7 +10,7 @@ series: "convergence-2026"
 seriesPart: 2
 mergedFrom: []
 pinned: false
-draft: true
+draft: false
 ---
 
 Last week I was at [Convergence 2026 in Miami](/articles/convergence-2026-miami/). One of the sessions was "What's new in ERP agent extensibility" by Jared Hall and Vanya Lebedev from Microsoft's ERP agent team.
