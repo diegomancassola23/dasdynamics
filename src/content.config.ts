@@ -35,7 +35,7 @@ const articles = defineCollection({
 
 // One cover card per article (src/content/covers/<slug>.json). Rendered by scripts/make-covers.mjs.
 // See docs/CONTENT-SCHEMA.md, "Covers". In headline/sub, [brackets] mark the highlighted words.
-export const COVER_LAYOUTS = ['map', 'receipt', 'number', 'split', 'plan', 'sign', 'photo'] as const;
+export const COVER_LAYOUTS = ['map', 'receipt', 'number', 'split', 'plan', 'sign', 'photo', 'poster'] as const;
 const coverText = z.string().min(1).max(120);
 const covers = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/covers' }),
@@ -58,6 +58,8 @@ const covers = defineCollection({
       plan: z.object({ title: z.string().max(28), steps: z.array(z.object({ text: z.string().max(40), done: z.boolean() })).min(3).max(5), buttons: z.array(z.string().max(12)).max(2).default([]) }).optional(),
       sign: z.object({ from: z.string().max(10), to: z.string().max(10), note: z.string().max(24) }).optional(),
       photo: z.object({ src: z.string().startsWith('/images/'), tag: z.string().max(24) }).optional(),
+      // A public-domain or own artwork, already cropped to about 4:5, shown as a tilted print.
+      poster: z.object({ src: z.string().startsWith('/images/'), credit: z.string().min(1).max(48) }).optional(),
       // Where each text comes from: sentences copied from the article, for the reviewer.
       sources: z.array(z.string().min(1)).min(1),
     })

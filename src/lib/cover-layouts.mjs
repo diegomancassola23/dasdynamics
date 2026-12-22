@@ -160,7 +160,20 @@ function photo(c, fmt, acc, { photoUrl }) {
   return img + kicker(c, fmt) + headline(c, fmt, acc, { width: 500 }) + sub(c, fmt, acc, 'left:70px;top:430px;width:470px') + tag;
 }
 
-const LAYOUTS = { map, receipt, number, split, plan, sign, photo };
+function poster(c, fmt, acc, { photoUrl }) {
+  const tall = fmt === 'tall';
+  // The artwork is a tilted print in a paper frame; the image file is already cropped to about 4:5.
+  const pos = tall ? 'left:205px;top:135px;width:670px;height:829px;transform:rotate(-3deg)' : 'left:730px;top:50px;width:486px;height:600px;transform:rotate(-3deg)';
+  const print = `<div class="abs" style="${pos};border:${tall ? 12 : 10}px solid #F3E9D2;background:#F3E9D2 url('${photoUrl}') center/cover;box-shadow:0 30px 80px rgba(255,79,216,.45)"></div>`;
+  const credit = `<div class="abs" style="right:${tall ? 60 : 40}px;bottom:${tall ? 66 : 20}px;font-size:${tall ? 16 : 13}px;color:#8E89B8">${esc(c.poster.credit)}</div>`;
+  if (tall) {
+    const head = `<div class="abs serif" style="left:80px;top:985px;width:920px;font-size:80px;line-height:1.02">${hl(c.headline, acc)}</div>`;
+    return print + `<div class="abs mono" style="left:80px;top:70px;font-size:24px;color:${C.gold}">${esc(c.kicker)}</div>` + head + sub(c, fmt, acc, 'left:80px;top:1165px;width:920px') + credit;
+  }
+  return print + kicker(c, fmt) + headline(c, fmt, acc, { width: 600 }) + subWide(c, acc) + credit;
+}
+
+const LAYOUTS = { map, receipt, number, split, plan, sign, photo, poster };
 
 /**
  * @param {object} c       the cover card

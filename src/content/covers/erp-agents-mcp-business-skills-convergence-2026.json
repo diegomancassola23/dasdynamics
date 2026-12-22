@@ -1,70 +1,17 @@
 {
-  "layout": "map",
-  "accent": "magenta",
-  "kicker": "Convergence 2026 · ERP agents",
-  "headline": "Your ERP needs a [map] for its agents.",
-  "sub": "The data is reachable. What's missing is [how your business works].",
-  "map": {
-    "nodes": [
-      {
-        "id": "you",
-        "label": "YOU",
-        "x": 0.05,
-        "y": 0.55,
-        "below": true
-      },
-      {
-        "id": "agent",
-        "label": "AGENT",
-        "x": 0.38,
-        "y": 0.25
-      },
-      {
-        "id": "mcp",
-        "label": "MCP · API",
-        "x": 0.62,
-        "y": 0.72,
-        "below": true
-      },
-      {
-        "id": "erp",
-        "label": "D365 ERP",
-        "x": 0.92,
-        "y": 0.2
-      },
-      {
-        "id": "skills",
-        "label": "BUSINESS SKILLS",
-        "x": 0.3,
-        "y": 0.95,
-        "hot": true,
-        "below": true
-      }
-    ],
-    "edges": [
-      [
-        "you",
-        "agent"
-      ],
-      [
-        "agent",
-        "mcp"
-      ],
-      [
-        "mcp",
-        "erp"
-      ],
-      [
-        "agent",
-        "skills",
-        "dashed"
-      ]
-    ]
+  "layout": "poster",
+  "accent": "gold",
+  "kicker": "Convergence 2026 · Business Skills",
+  "headline": "Your ERP agents want [YOU]",
+  "sub": "to write the [business skills] they run on.",
+  "poster": {
+    "src": "/images/art/uncle-sam-flagg-1917.jpg",
+    "credit": "Poster: J. M. Flagg, 1917 (public domain)"
   },
   "sources": [
-    "Their conclusion: the agent can already reach the data and the business logic. What decides the quality of the answer is how much relevant context it gets.",
     "And write down how the business works in a form an agent can read.",
     "A business skill is a set of instructions that tells the agent how *your organization* completes a task: which steps, which policies, which entities and actions to use.",
+    "Their conclusion: the agent can already reach the data and the business logic. What decides the quality of the answer is how much relevant context it gets.",
     "Every agent that connects through the ERP MCP server or Work IQ gets the same version, whether it runs in Copilot Studio, Cowork, VS Code or Claude."
   ]
 }

@@ -66,7 +66,8 @@ for (const a of articles) {
   let wide;
   if (a.card) {
     const o = { slug: a.slug, footer: en.cover.footer, fontCss };
-    if (a.card.photo) o.photoUrl = pathToFileURL(path.join(root, 'public', a.card.photo.src)).href;
+    const art = a.card.photo ?? a.card.poster;
+    if (art) o.photoUrl = pathToFileURL(path.join(root, 'public', art.src)).href;
     wide = await shoot(coverHtml(a.card, 'wide', o), FORMATS.wide.w, FORMATS.wide.h, `${a.slug}-wide`);
     const tall = await shoot(coverHtml(a.card, 'tall', o), FORMATS.tall.w, FORMATS.tall.h, `${a.slug}-tall`);
     await sharp(tall).jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(tallDir, `${a.slug}.jpg`));

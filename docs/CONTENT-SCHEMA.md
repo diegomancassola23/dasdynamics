@@ -40,10 +40,16 @@ collection in `src/content.config.ts`:
 
 | Field | Meaning |
 |---|---|
-| `layout` | `map`, `receipt`, `number`, `split`, `plan`, `sign` or `photo`, and the block with the same name |
+| `layout` | `map`, `receipt`, `number`, `split`, `plan`, `sign`, `photo` or `poster`, and the block with the same name |
 | `accent` | `gold`, `violet` or `magenta` |
 | `kicker`, `headline`, `sub` | the texts; `[word]` in brackets is drawn in the accent colour |
 | `sources` | the sentences of the article every text comes from, copied word for word |
+
+`poster` shows an artwork (public domain or our own, cropped to about 4:5 in
+`public/images/art/`) as a tilted print, with its `credit` on the cover.
+
+One design per article: the site cover and the LinkedIn image are the same card
+(wide and tall). A LinkedIn post never gets an image the site does not have.
 
 Every text on a cover comes from the article: the reviewer checks it against
 `sources`. Two articles close in date don't share a layout.
