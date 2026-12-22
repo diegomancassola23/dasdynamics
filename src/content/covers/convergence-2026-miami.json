@@ -1,0 +1,25 @@
+{
+  "layout": "split",
+  "accent": "violet",
+  "kicker": "CONVERGENCE 2026 · MIAMI BEACH · DEC 8–11",
+  "headline": "Four days with the people who [build] Dynamics 365.",
+  "sub": "Going too? Let's meet in Miami.",
+  "split": {
+    "a": {
+      "label": "WHAT I WILL BRING BACK",
+      "big": "REAL",
+      "text": "What is real, and what is ready."
+    },
+    "b": {
+      "label": "AND WHAT IS NOT",
+      "big": "SLIDES",
+      "text": "What is still only slides."
+    }
+  },
+  "sources": [
+    "**Miami Beach. December 8–11, 2026.**",
+    "description: \"Convergence 2026, December 8–11, Fontainebleau Miami Beach. Four days with the people who build Dynamics 365, and I am going.\"",
+    "I will come back with what I find: what is real, what is ready, and what is still only slides. It will end up here.",
+    "Are you going too? Write to me on [LinkedIn](https://www.linkedin.com/in/diego-mancassola-81a9a11b/): let's meet in Miami."
+  ]
+}

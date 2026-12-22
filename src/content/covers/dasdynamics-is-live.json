@@ -1,0 +1,17 @@
+{
+  "layout": "number",
+  "accent": "gold",
+  "kicker": "DASDYNAMICS.DEV · NOW ONLINE",
+  "headline": "A blog ages, a feed scrolls away. This one is [built to last].",
+  "number": {
+    "value": "2009",
+    "caption": "Dynamics has been my job since 2009. Today it has a home of its own."
+  },
+  "sources": [
+    "I have wanted this for years. Today it is online.",
+    "I wrote about it on a blog, then on LinkedIn. Both did their part, but neither was really mine. A blog ages, a feed scrolls away.",
+    "dasdynamics.dev is the place I wanted: mine, personal, built to last.",
+    "description: \"Dynamics has been my job, and a good part of my life, since 2009. Today it has a home of its own: mine, personal, built to last.\"",
+    "Dynamics has been my job since 2009, and along the way it became much more than a job: a good part of my life."
+  ]
+}

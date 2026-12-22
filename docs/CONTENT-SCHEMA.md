@@ -25,12 +25,28 @@ draft: false                # true = only in `npm run dev`, never in the built s
 
 ## Covers
 
-Every article (`kind: article`) has a generated cover: the same night-sky
-template (`src/lib/cover.mjs`) with its title and track. The site draws it inline
-on the cards and at the top of the article; `npm run covers` renders it to
-`public/images/covers/<slug>.jpg`, the Open Graph, Twitter and JSON-LD image.
-Notes have no cover and use `og-default.png`. The validator fails if an
-article has no cover file.
+Every article (`kind: article`) has a generated cover. `npm run covers` renders it to
+`src/assets/covers/<slug>.jpg` (1280x720). The site shows it with Astro's `<Image>`
+(sized WebP on cards and at the top of the article) and `getImage()` makes the
+Open Graph, Twitter and JSON-LD JPEG. Notes have no cover and use `og-default.png`.
+The validator fails if an article has no cover file.
+
+**Cover card.** An article with a card, `src/content/covers/<slug>.json`, gets a
+designed cover (`src/lib/cover-layouts.mjs`, site palette turned up) and a vertical
+LinkedIn image, `src/assets/covers/linkedin/<slug>.jpg` (1080x1350, not used by the
+site). An article without a card gets the "Notturno" cover (`src/lib/cover.mjs`):
+the night sky with its title and track. The card is checked by the `covers`
+collection in `src/content.config.ts`:
+
+| Field | Meaning |
+|---|---|
+| `layout` | `map`, `receipt`, `number`, `split`, `plan`, `sign` or `photo`, and the block with the same name |
+| `accent` | `gold`, `violet` or `magenta` |
+| `kicker`, `headline`, `sub` | the texts; `[word]` in brackets is drawn in the accent colour |
+| `sources` | the sentences of the article every text comes from, copied word for word |
+
+Every text on a cover comes from the article: the reviewer checks it against
+`sources`. Two articles close in date don't share a layout.
 
 The generated cover is the only cover: there is no `image` field, and the
 validator fails if `image` or `imageAlt` appears (the original LinkedIn covers

@@ -1,0 +1,45 @@
+{
+  "layout": "receipt",
+  "accent": "gold",
+  "kicker": "Convergence 2026 · LCS to PPAC",
+  "headline": "The migration is a [bill], not a portal change.",
+  "sub": "In PPAC there are no slots. [Capacity] decides what you can do.",
+  "receipt": {
+    "title": "PPAC · YOUR BILL",
+    "lines": [
+      [
+        "Capacity",
+        "per copy ≈ prod"
+      ],
+      [
+        "New env.",
+        "≥ 1 GB free"
+      ],
+      [
+        "LCS slot",
+        "not returned"
+      ],
+      [
+        "Backups",
+        "7 days (28 max)"
+      ],
+      [
+        "Copies",
+        "carry code"
+      ]
+    ],
+    "total": [
+      "TOTAL",
+      "decide first"
+    ]
+  },
+  "sources": [
+    "In LCS you bought environment slots. In PPAC there are no slots: each new environment needs at least 1 GB available of both Operations and Dataverse database capacity, and capacity comes from licenses plus a default entitlement, pooled at tenant level",
+    "A migrated environment's LCS slot isn't returned: the environment consumes capacity like any other.",
+    "Every full copy of production takes about as much space as production itself.",
+    "**Backups: 7 days, 28 at most.**",
+    "**Copies carry code.**",
+    "The lesson from the session was that available capacity matters more than the number of environments.",
+    "1. **Capacity budget** (Finance with IT): buy storage or clean up data first. Without enough capacity, the migration can't start."
+  ]
+}

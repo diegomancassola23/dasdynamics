@@ -1,6 +1,6 @@
 // Validates the content collection against docs/CONTENT-SCHEMA.md and checks that
 // every source URL (Blogger feed + LinkedIn index) is accounted for in docs/CONTENT-REPORT.md,
-// and that every article has its generated cover (public/images/covers/<slug>.jpg, made by `npm run covers`).
+// and that every article has its generated cover (src/assets/covers/<slug>.jpg, made by `npm run covers`).
 // Usage: node scripts/validate-content.mjs
 // Prints every problem found, then "ESITO: fatto" or "ESITO: non fatto".
 import fs from 'node:fs';
@@ -86,8 +86,8 @@ for (const file of files) {
   if ('seriesPart' in d && (!Number.isInteger(d.seriesPart) || d.seriesPart < 1)) fail(where, 'seriesPart must be a positive integer');
   if ('image' in d || 'imageAlt' in d) fail(where, 'image and imageAlt are no longer used: every article has the generated cover');
 
-  if (d.kind === 'article' && !fs.existsSync(path.join(root, 'public/images/covers', `${slug}.jpg`))) {
-    fail(where, `generated cover missing: run npm run covers (public/images/covers/${slug}.jpg)`);
+  if (d.kind === 'article' && !fs.existsSync(path.join(root, 'src/assets/covers', `${slug}.jpg`))) {
+    fail(where, `generated cover missing: run npm run covers (src/assets/covers/${slug}.jpg)`);
   }
 
   if (d.kind === 'note') {
@@ -160,7 +160,7 @@ for (const [u, slug] of seenUrls) if (!sourceSet.has(u)) fail(`src/content/artic
 const notes = entries.filter(e => e.d.kind === 'note');
 const counts = Object.fromEntries(VERDICTS.map(v => [v, notes.filter(e => e.d.verdict === v).length]));
 console.log(`Entries: ${entries.length} (articles ${entries.length - notes.length}, notes ${notes.length})`);
-console.log(`Generated covers: ${entries.filter(e => e.d.kind === 'article' && fs.existsSync(path.join(root, 'public/images/covers', `${e.slug}.jpg`))).length}`);
+console.log(`Generated covers: ${entries.filter(e => e.d.kind === 'article' && fs.existsSync(path.join(root, 'src/assets/covers', `${e.slug}.jpg`))).length}`);
 console.log(`Verdicts: ${VERDICTS.map(v => `${v} ${counts[v]}`).join(', ')}`);
 console.log(`Source URLs accounted for: ${accounted}/${sources.length} (blog ${posts.length}, LinkedIn ${linkedin.length})`);
 for (const p of problems) console.log(`PROBLEM ${p}`);

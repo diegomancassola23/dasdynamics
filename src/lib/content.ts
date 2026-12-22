@@ -1,4 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { TRACKS, VERDICTS } from '../content.config';
 
 export type Entry = CollectionEntry<'articles'>;
@@ -82,8 +84,15 @@ export interface Cover {
   height: number;
 }
 
-/** The generated cover (scripts/make-covers.mjs) used for Open Graph: articles only, notes use the default image. */
-export function coverOf(e: Entry): Cover | undefined {
-  if (e.data.kind !== 'article') return undefined;
-  return { src: `/images/covers/${e.id}.jpg`, alt: e.data.title, width: 1280, height: 720 };
+const coverFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/covers/*.jpg', { eager: true });
+
+/** The generated cover of an article (scripts/make-covers.mjs), as an image Astro can process. */
+export const coverImage = (id: string): ImageMetadata | undefined => coverFiles[`../assets/covers/${id}.jpg`]?.default;
+
+/** The cover used for Open Graph: articles only, notes use the default image. */
+export async function coverOf(e: Entry): Promise<Cover | undefined> {
+  const img = e.data.kind === 'article' ? coverImage(e.id) : undefined;
+  if (!img) return undefined;
+  const og = await getImage({ src: img, width: 1280, height: 720, format: 'jpg' });
+  return { src: og.src, alt: e.data.title, width: 1280, height: 720 };
 }

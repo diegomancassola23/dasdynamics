@@ -1,0 +1,48 @@
+{
+  "layout": "plan",
+  "accent": "gold",
+  "kicker": ".NET · TLS · CERTIFICATES",
+  "headline": "The request was aborted? Start from the [certificate].",
+  "sub": "On .NET 3.5 SP1, two small classes add TLS 1.2 support.",
+  "plan": {
+    "title": "SECURE CHANNEL CHECKLIST",
+    "steps": [
+      {
+        "text": "Certificate in the LocalMachine store",
+        "done": true
+      },
+      {
+        "text": "Read permission on the private key",
+        "done": true
+      },
+      {
+        "text": "Right certificate: check the thumbprint",
+        "done": true
+      },
+      {
+        "text": "TLS 1.2 set before any request",
+        "done": false
+      },
+      {
+        "text": "Chain trusted, nothing expired",
+        "done": false
+      }
+    ],
+    "buttons": [
+      "Manage keys"
+    ]
+  },
+  "sources": [
+    "The error you're encountering, \"The request was aborted: Could not create SSL/TLS secure channel,\" can occur due to various reasons when working with certificates and TLS in .NET environments.",
+    "## 1. Ensure the Certificate is Correctly Installed",
+    "- **Correct Store Location:** Make sure the certificate is installed in the correct store and location. You mentioned using StoreLocation.LocalMachine; ensure that the certificate is indeed there and not mistakenly placed in StoreLocation.CurrentUser.",
+    "- Grant at least Read permission to the account. For web applications, this is often the application pool identity or a service identity",
+    "- Manage Private Key Permissions: Right-click on the certificate, go to All Tasks > Manage Private Keys.",
+    "Ensure you are loading the correct certificate by checking its thumbprint or subject name. It's easy to load the wrong certificate if not careful.",
+    "Place this line at the start of your application, before making any requests. This ensures that your application explicitly uses TLS 1.2 for its secure connections.",
+    "- **Certificate Chain:** Ensure that the entire certificate chain is trusted by the machine. Sometimes, intermediate certificates are missing or not correctly installed.",
+    "- **Expiry:** Check if the certificate or any certificate in the chain has not expired.",
+    "To ensure support of TLS 1.2 on your .NET 3.5 add on your code these two classes",
+    "This update enables the use of TLS v1.2 in the .NET Framework 3.5 SP1."
+  ]
+}

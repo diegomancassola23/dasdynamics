@@ -67,7 +67,8 @@ for (const file of htmlFiles) {
 
   // images
   for (const m of html.matchAll(/<img\b[^>]*>/g)) {
-    if (!/\salt="[^"]*"/.test(m[0])) problems.push(`${name}: <img> without alt: ${m[0].slice(0, 80)}`);
+    // A bare `alt` (how Astro writes alt="") is an empty alt too.
+    if (!/\salt(="[^"]*")?(?=[\s>\/])/.test(m[0])) problems.push(`${name}: <img> without alt: ${m[0].slice(0, 80)}`);
   }
 
   // links

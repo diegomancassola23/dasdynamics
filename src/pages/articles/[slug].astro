@@ -32,7 +32,7 @@ const { entry, all } = Astro.props as { entry: Entry; all: Entry[] };
 const d = entry.data;
 const isNote = d.kind === 'note';
 const { Content } = await render(entry);
-const cover = coverOf(entry);
+const cover = await coverOf(entry);
 
 const series = seriesOf(entry, all);
 const siblings = series.length > 1 ? series : all.filter((e) => e.data.kind === d.kind);
@@ -137,7 +137,7 @@ const jsonLd = [
 
     {!isNote && <ReadWithAi entry={entry} />}
 
-    {cover && <div class="cover"><Cover entry={entry} /></div>}
+    {cover && <div class="cover"><Cover entry={entry} eager /></div>}
 
     {series.length > 1 && (
       <nav aria-labelledby="series-h" class="series">

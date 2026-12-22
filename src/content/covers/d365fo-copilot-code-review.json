@@ -1,0 +1,28 @@
+{
+  "layout": "split",
+  "accent": "magenta",
+  "kicker": "X++ · AZURE DEVOPS · COPILOT CLI",
+  "headline": "Review the X++ [before] it reaches the shared branch.",
+  "sub": "An AI review inside the gated check-in. You decide what blocks the pipeline.",
+  "split": {
+    "a": {
+      "label": "WARNING CHECKS PROMPT",
+      "big": "WARNING",
+      "text": "Style and maintainability issues are reported, and the pipeline continues."
+    },
+    "b": {
+      "label": "BLOCKING CHECKS PROMPT",
+      "big": "BLOCKING",
+      "text": "Queries inside loops and other runtime risks: Failed, the check-in is rejected."
+    }
+  },
+  "sources": [
+    "_What if we could move code review earlier in the development process and automatically detect potential issues before the code even reaches the shared branch?_",
+    "The idea behind the solution is intentionally simple: integrate an **AI-assisted code review directly inside the Azure DevOps gated check-in pipeline**.",
+    "**You can decide if fail the entire pipeline of not.**",
+    "**Warning Checks Prompt** is used to define **non-blocking check,** issues detected here are reported as **warnings** and the pipeline **continues successfully**",
+    "Classify as WARNING only issues related to code style and maintainability that do NOT impact runtime behavior, data correctness, or system stability.",
+    "**Blocking Checks Prompt** is Used to define **critical violations.** If the AI detects one of these conditions, the task returns **Failed.** The **pipeline is rejected**, preventing the check-in",
+    "Classify as BLOCKING any performance or reliability best-practice violation with real runtime impact. Examples: queries inside loops, N+1 queries,"
+  ]
+}

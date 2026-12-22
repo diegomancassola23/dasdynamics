@@ -1,0 +1,44 @@
+{
+  "layout": "plan",
+  "accent": "gold",
+  "kicker": "COPILOT STUDIO · D365FO SIDECAR",
+  "headline": "Three ways to reach my agent from the sidecar. [One] worked.",
+  "sub": "Agent Flow is synchronous, with a 2-minute timeout: keep each task small.",
+  "plan": {
+    "title": "REACHING THE AGENT",
+    "steps": [
+      {
+        "text": "Zero prompt on the form",
+        "done": true
+      },
+      {
+        "text": "Read the runtime form values",
+        "done": true
+      },
+      {
+        "text": "External agent: didn't work",
+        "done": false
+      },
+      {
+        "text": "Child agent: unstable",
+        "done": false
+      },
+      {
+        "text": "Agent Flow: worked, 2-minute timeout",
+        "done": true
+      }
+    ],
+    "buttons": []
+  },
+  "sources": [
+    "I tested three main approaches:",
+    "Inside the standard F&O Copilot Chat experience, delegating the conversation directly to an external agent **didn't work**.",
+    "- **Child agent** > Technically promising, but unstable for advanced multi-step orchestration",
+    "The third approach was based on **Agent Flow,** where the topic demand the flow a part of the work. This was the first approach that really worked inside the standard flow of the conversation.",
+    "But with an important limitation. **Agent Flow is synchronous and has a timeout of 2 minutes.**",
+    "The first extension point I used is **Copilot zero prompts**.",
+    "This allow US to retrieve form controls values.",
+    " **Separate in little task the Agent** Using agent flow and topics you can control better the execution.",
+    "In Dynamics 365 Finance & Operations, the component involved is the standard **Copilot sidecar chat experience**"
+  ]
+}

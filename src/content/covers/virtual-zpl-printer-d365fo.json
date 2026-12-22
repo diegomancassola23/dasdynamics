@@ -1,0 +1,39 @@
+{
+  "layout": "receipt",
+  "accent": "gold",
+  "kicker": "Warehouse · ZPL · D365FO",
+  "headline": "Preview the [ZPL] label in D365FO. No local printer to install.",
+  "sub": "Rendered through the Labelary API. Diagnostics mode keeps just the raw ZPL.",
+  "receipt": {
+    "title": "LABEL HISTORY",
+    "lines": [
+      [
+        "Printer",
+        "virtual"
+      ],
+      [
+        "Preview",
+        "Labelary API"
+      ],
+      [
+        "Raw ZPL",
+        "stored"
+      ],
+      [
+        "Diagnostics",
+        "ZPL only"
+      ]
+    ],
+    "total": [
+      "To install",
+      "no local printer"
+    ]
+  },
+  "sources": [
+    "To address this need, I developed a lightweight utility that allows you to preview ZPL labels directly within D365FO, without requiring any local virtual printer installation.",
+    "From a technical perspective, the solution leverages the Labelary API",
+    "Each time a label is printed using the virtual printer a new record is created on **Label History.** Here you can see of course the preview, the core of this implementation, and the ZPL raw code.",
+    "When the Diagnostics option is enabled a record is created in the Label History and the raw ZPL code is stored. No preview rendering is generated in this case",
+    "In short, you can use the virtual ZPL printer to get a preview of the label, and diagnostic if you need only the ZPL"
+  ]
+}

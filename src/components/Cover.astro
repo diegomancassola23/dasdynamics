@@ -1,28 +1,29 @@
 ---
-// The generated "Notturno" cover, inlined so it uses the site's fonts. Decorative: the title is in the page.
-import { coverSvg } from '../lib/cover.mjs';
-import { t } from '../i18n';
-import type { Entry } from '../lib/content';
-const { entry } = Astro.props as { entry: Entry };
-const d = entry.data;
-const svg = coverSvg({
-  slug: entry.id,
-  title: d.title,
-  label: `${t(`tracks.${d.track}.short`)} · ${t('cover.article')}`.toUpperCase(),
-  footer: t('cover.footer'),
-});
+// The article cover (scripts/make-covers.mjs → src/assets/covers/<slug>.jpg), sized and converted by Astro's <Image>.
+// Decorative: the title is already in the page.
+import { Image } from 'astro:assets';
+import { coverImage, type Entry } from '../lib/content';
+const { entry, eager = false } = Astro.props as { entry: Entry; eager?: boolean };
+const src = coverImage(entry.id);
 ---
-<div class="night-cover" aria-hidden="true" set:html={svg} />
+{src && (
+  <Image
+    class="night-cover"
+    src={src}
+    alt=""
+    widths={[640, 960, 1280]}
+    sizes="(max-width: 720px) 100vw, 720px"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+  />
+)}
 
 <style>
   .night-cover {
-    aspect-ratio: 16 / 9;
-    background: #0b1028;
-    overflow: hidden;
-  }
-  .night-cover :global(svg) {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #0b1028;
   }
 </style>

@@ -37,16 +37,21 @@ The description (alt text) is required: the quality gate fails without it.
 
 ## .. Cover
 
-Every article gets the same night-sky cover, made from its title and track:
-nothing to draw. After creating an article, or changing its title or track, run:
+A cover says the idea of the article, not its title: a map, a bill, a number,
+a before/after, a plan, a sign. Write a cover card, `src/content/covers/<slug>.json`
+(fields in `docs/CONTENT-SCHEMA.md`): pick the layout that fits the idea, take every
+text from the article and copy the sentence it comes from into `sources`. Don't
+reuse the layout of the articles just before and after. Without a card the article
+gets the night-sky cover with its title. After creating an article, or changing its
+card or title, run:
 
 ```
 npm run covers
 ```
 
-It writes `public/images/covers/<slug>.jpg`, the picture shown when the link is
-shared (LinkedIn, X). On the site the same cover is drawn inline. The validator
-fails if an article has no cover file.
+It writes `src/assets/covers/<slug>.jpg` (site, and the picture shown when the link
+is shared) and, with a card, `src/assets/covers/linkedin/<slug>.jpg` for the
+LinkedIn post. The validator fails if an article has no cover file.
 
 ## 5. Pinned
 

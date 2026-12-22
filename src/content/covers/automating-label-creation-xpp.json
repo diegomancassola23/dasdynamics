@@ -1,0 +1,72 @@
+{
+  "layout": "map",
+  "accent": "violet",
+  "kicker": "X++ · LABELS · MCP SERVER",
+  "headline": "One prompt. The label is [reused], or created and translated.",
+  "sub": "Same tool. Same rules. Different prompts, same predictable outcome.",
+  "map": {
+    "nodes": [
+      {
+        "id": "chat",
+        "label": "COPILOT CHAT",
+        "x": 0.08,
+        "y": 0.5
+      },
+      {
+        "id": "mcp",
+        "label": "D365FO.MCP",
+        "x": 0.4,
+        "y": 0.5,
+        "hot": true,
+        "below": true
+      },
+      {
+        "id": "reuse",
+        "label": "REUSE EXISTING",
+        "x": 0.78,
+        "y": 0.15
+      },
+      {
+        "id": "new",
+        "label": "NEW LABEL · PREFIX",
+        "x": 0.78,
+        "y": 0.5,
+        "below": false
+      },
+      {
+        "id": "lang",
+        "label": "IT · DE · ES",
+        "x": 0.78,
+        "y": 0.88,
+        "below": true
+      }
+    ],
+    "edges": [
+      [
+        "chat",
+        "mcp"
+      ],
+      [
+        "mcp",
+        "reuse"
+      ],
+      [
+        "mcp",
+        "new"
+      ],
+      [
+        "new",
+        "lang"
+      ]
+    ]
+  },
+  "sources": [
+    "When using **GitHub Copilot Chat** with **Visual Studio 2022**, the key is not just _what_ you ask—but **how Copilot understands your project rules**.",
+    "[https://github.com/diegomancassola23/d365fo.MCP](https://github.com/diegomancassola23/d365fo.MCP)",
+    "- **Reuse existing labels automatically** when they already exist",
+    "- Create **new labels in multiple languages**",
+    "- Support **custom prefixes** to align with project conventions",
+    "> Create a label using MCP tool “this is my label” and translate it into IT, DE, ES",
+    "Same tool. Same rules. Different prompts → **same predictable outcome**"
+  ]
+}

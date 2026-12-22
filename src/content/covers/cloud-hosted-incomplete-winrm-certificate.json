@@ -1,0 +1,19 @@
+{
+  "layout": "sign",
+  "accent": "magenta",
+  "kicker": "CLOUD-HOSTED · LCS · WINRM",
+  "headline": "INCOMPLETE status? Don't discard the VM. [Renew] the certificate.",
+  "sub": "Not a fix for every case, but rebuilding a VM can take hours, if not days.",
+  "sign": {
+    "from": "EXPIRED",
+    "to": "RENEWED",
+    "note": "WinRM SSL certificate"
+  },
+  "sources": [
+    "**The \"INCOMPLETE\" status in cloud-hosted Dynamics 365 For Finance and Operations machines, a common reaction among many is to consider the drastic step of discarding the virtual machine (VM) and starting anew.** This inclination stems from the frustration of seemingly insurmountable technical hurdles and the mistaken belief that setting up a new machine might be quicker or easier. However, this approach is fundamentally flawed and unnecessarily time-consuming.",
+    "**The truth is, the process of recreating a VM from scratch, reconfiguring it, and reinstalling all necessary components and customizations can take hours, if not days, of meticulous work**.",
+    "The solution lies in updating the expired WinRM SSL certificate, an essential component for secure communication within Azure environments.",
+    "After completing the steps, verify the certificate's successful renewal in the Azure portal.",
+    "**It's important to underscore that while the procedure for renewing the WinRM SSL certificate presents a swift and effective solution to the \"INCOMPLETE\" status issue in cloud-hosted Dynamics 365 For Finance and Operations machines, it is not a panacea for all situations.**"
+  ]
+}

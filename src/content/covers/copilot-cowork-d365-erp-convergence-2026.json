@@ -1,0 +1,38 @@
+{
+  "layout": "plan",
+  "accent": "magenta",
+  "kicker": "Convergence 2026 · Copilot in D365 ERP",
+  "headline": "You describe the outcome. [Cowork plans the steps.]",
+  "sub": "Per the slides, nothing is sent or changed [without a yes].",
+  "plan": {
+    "title": "Cowork · plan",
+    "steps": [
+      {
+        "text": "Read the data in D365 ERP (MCP)",
+        "done": true
+      },
+      {
+        "text": "Check mail and files",
+        "done": true
+      },
+      {
+        "text": "Draft the workbook and follow-ups",
+        "done": true
+      },
+      {
+        "text": "Waiting for your yes",
+        "done": false
+      }
+    ],
+    "buttons": [
+      "Approve",
+      "Change"
+    ]
+  },
+  "sources": [
+    "You describe the outcome, Cowork plans the steps, works across ERP, mail, meetings, files and chats, and checks in along the way.",
+    "\"The Dynamics 365 ERP apps plugin connects Copilot Cowork to your finance and operations apps environment through the Dynamics 365 ERP MCP server.\"",
+    "| You get | An answer, a summary, a next step or a single record change | A finished job: workbook, drafts, plan, follow-ups |",
+    "People approve in the flow of work: per the slides, nothing is sent or changed without a yes."
+  ]
+}

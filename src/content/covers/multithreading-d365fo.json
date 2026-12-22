@@ -1,0 +1,26 @@
+{
+  "layout": "split",
+  "accent": "violet",
+  "kicker": "X++ · PERFORMANCE · MULTITHREADING",
+  "headline": "Split the sales lines across threads. Keep each [transaction] in one.",
+  "sub": "TTS is not thread-safe and cannot span threads.",
+  "split": {
+    "a": {
+      "label": "SEQUENTIAL",
+      "big": "ONE BY ONE",
+      "text": "Thousands of sales lines, one after another: the processing time adds up."
+    },
+    "b": {
+      "label": "MULTITHREADED",
+      "big": "PARALLEL",
+      "text": "runAsync tasks create multiple sales lines simultaneously."
+    }
+  },
+  "sources": [
+    "Consider a scenario where a system is tasked with generating thousands of sales lines to form complete orders. Traditionally, this operation might be processed sequentially, which, while straightforward, leads to increased cumulative processing time.",
+    "By adopting a multithreading approach, we can partition this task into several threads, allowing multiple sales lines to be created simultaneously, thereby reducing the overall time taken to complete the order creation.",
+    "If a group of operations still needs to be treated as a transaction, they should be encapsulated within a single thread or managed using alternative methods that do not rely on TTS.",
+    "Transactions in X++ are managed using the Transaction Tracking System (TTS), which is not thread-safe and cannot span across multiple threads.",
+    "System.Threading.Tasks.Task threadTask = runAsync("
+  ]
+}

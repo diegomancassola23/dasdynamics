@@ -1,0 +1,76 @@
+{
+  "layout": "map",
+  "accent": "violet",
+  "kicker": "INTEGRATIONS · AZURE API MANAGEMENT",
+  "headline": "Keep the ERP on business logic. Handle the complexity in [APIM].",
+  "sub": "Real-time flows go through APIM. High-volume and file flows keep their own lanes.",
+  "map": {
+    "nodes": [
+      {
+        "id": "sys",
+        "label": "SATELLITE SYSTEMS",
+        "x": 0.08,
+        "y": 0.38
+      },
+      {
+        "id": "apim",
+        "label": "APIM",
+        "x": 0.5,
+        "y": 0.38,
+        "hot": true
+      },
+      {
+        "id": "erp",
+        "label": "D365FO",
+        "x": 0.92,
+        "y": 0.38
+      },
+      {
+        "id": "ai",
+        "label": "APP INSIGHTS",
+        "x": 0.2,
+        "y": 0.85,
+        "below": true
+      },
+      {
+        "id": "blob",
+        "label": "BLOB · FULL PAYLOADS",
+        "x": 0.8,
+        "y": 0.85,
+        "below": true
+      }
+    ],
+    "edges": [
+      [
+        "sys",
+        "apim"
+      ],
+      [
+        "apim",
+        "erp"
+      ],
+      [
+        "apim",
+        "ai",
+        "dashed"
+      ],
+      [
+        "apim",
+        "blob",
+        "dashed"
+      ]
+    ]
+  },
+  "sources": [
+    "**APIM** became the place where complexity is intentionally handled:",
+    "- ERP focused on **business logic**",
+    "The client operated in a complex **manufacturing environment**, where the **ERP system** had to coexist with a wide range of **satellite systems**",
+    "- **Logging and monitoring (Application Insights)**",
+    "While Application Insights was used for tracking, metrics, and general logging, the full JSON payloads (both request and response) were stored in a dedicated Storage Account.",
+    "For this reason, a complementary approach was introduced using **Blob Storage** to store full payloads.",
+    "**Process integrations (real-time)**: These include **transactional flows** such as orders, logistics, and production signals. They were all standardized through **REST APIs** exposed via **APIM**, ensuring **consistency** and **control**.",
+    "**Daily integrations (high-volume)**: These involve large datasets like **inventory**, **production data**, or **reporting feeds**. Instead of forcing them through APIs, they were handled via a data platform and pre-existing **SQL staging database**, making them more efficient and scalable.",
+    "**File Based integrations**: **File-based integration** was necessary to cover all pre-existing flows where the expected output was a file, including standard files or **EDI interchange files**.",
+    "![Target architecture with three integration lanes](/images/articles/integration-architecture-rest-apim-part-1/image-02.png)"
+  ]
+}

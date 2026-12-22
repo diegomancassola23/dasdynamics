@@ -1,0 +1,46 @@
+{
+  "layout": "receipt",
+  "accent": "magenta",
+  "kicker": "APIM · POLICIES · TEMPLATE ON GITHUB",
+  "headline": "The value isn't the backend. It's what the [gateway] wraps around it.",
+  "sub": "Secret-free template: tenant, client id and secret live in APIM named values.",
+  "receipt": {
+    "title": "WHAT THE GATEWAY ADDS",
+    "lines": [
+      [
+        "CORS",
+        "one central policy"
+      ],
+      [
+        "CORRELATION ID",
+        "on every call"
+      ],
+      [
+        "HEADERS",
+        "fingerprints out"
+      ],
+      [
+        "TAGGING",
+        "X-Gateway"
+      ],
+      [
+        "ERRORS",
+        "one JSON envelope"
+      ]
+    ],
+    "total": [
+      "BACKEND",
+      "0 lines changed"
+    ]
+  },
+  "sources": [
+    "The point stands: the value isn't the backend, it's everything the gateway wraps around it.",
+    "The backend is a dumb public API; the policy layers real capabilities on top of it without changing a line of backend code:",
+    "- **CORS** governed centrally, so browsers can call it under one policy.",
+    "- A **correlation ID** on every call — honored if the caller sends `x-correlation-id`, generated otherwise, echoed back on the response and written to the logs.",
+    "- **Header hardening**: the backend's `Server` and `X-Powered-By` fingerprints are stripped on the way out.",
+    "- **Response tagging** with `X-Gateway` and `X-Gateway-Elapsed-Ms`, so consumers can see the call went through the gateway and how long it took.",
+    "- A **single, consistent error envelope** — every failure comes back as the same JSON shape, regardless of what the backend did.",
+    "Everything is anonymized and secret-free: hostnames, tenant, client id and secret never live in Git — they are externalized as APIM _named values_."
+  ]
+}
