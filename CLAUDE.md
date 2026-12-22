@@ -3,7 +3,7 @@
 Local folder `C:\repos\dasdynamics`; remote https://github.com/diegomancassola23/dasdynamics (public).
 
 Diego Mancassola's personal site: articles on Dynamics 365 Finance & Operations and AI.
-The site is the home of new articles; LinkedIn only carries a summary and a link.
+The site is the home of new articles; LinkedIn only carries a summary and a link. Trial from 22/12/2026 (Diego's choice): a shorter LinkedIn article (Diego's view, a few concrete points, link to the full article, "Originally published on dasdynamics.dev"), never a full copy.
 
 ## Rules
 
